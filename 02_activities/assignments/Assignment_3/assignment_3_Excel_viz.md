@@ -6,51 +6,50 @@
 - We will finish this class by giving you the chance to use what you have learned in a practical context, by creating data visualizations from raw data. 
 - Choose a dataset of interest from the [City of Toronto’s Open Data Portal](https://www.toronto.ca/city-government/data-research-maps/open-data/) or [Ontario’s Open Data Catalogue](https://data.ontario.ca/). 
 - Using Python and one other data visualization software (Excel or free alternative, Tableau Public, any other tool you prefer), create two distinct visualizations from your dataset of choice.  
-> I used dataset from https://www.toronto.ca/city-government/data-research-maps/open-data/ (ttc delay info)
+> I used the data from https://data.ontario.ca/dataset/71244894-f3e1-4be0-a69a-9bdc4eb45ac1/resource/9d81dc27-32ef-4864-94b5-f09950d00c72/download/updated_sbpr_data_table_en_oct2025.xlsx
 - For each visualization, describe and justify: 
     > What software did you use to create your data visualization?
     Excel (PivotTable + PivotChart)
 
     > Who is your intended audience? 
-    Riders and community stakeholders who want a clear view of when delays are worse.
-    Transit service planners and operations staff who track reliability patterns
+    School board improvement teams and administrators
+    Education researchers / course audiences learning about system-level patterns
+    Policy and planning staff who monitor indicators across boards
 
     > What information or message are you trying to convey with your visualization? 
-    The line chart shows how total delay minutes change day-by-day across the time period in the dataset. The message is:
-    Some days have much higher total delay minutes than others, indicating possible disruption events or periods of lower service reliability.
-    This is intended to be a descriptive overview (what happened and when), not a causal explanation for why delays occurred.
+    The scatter plot shows whether boards with higher Grade 6 EQAO reading results tend to also have higher 4-year graduation rates. The message is descriptive: it visualizes an association between early literacy performance and later graduation outcomes at the board level (not individual students).
 
     > What aspects of design did you consider when making your visualization? How did you apply them? With what elements of your plots? 
 
-    I chose to use a line chart makes daily changes and spikes easy to see.
-    I summarized the raw incident records into daily totals (sum of delay minutes) so the trend is readable.
-    Chart title states what is being measured; axes label Date and Total delay minutes.
-    Kept the chart uncluttered (single series), used a reasonable time scale on the x-axis, and ensured the y-axis uses minutes so values are interpretable.
+    Chart type matched to the question: scatter plot supports “relationship between two continuous variables.”
+    Trendline added for interpretability: a linear trendline summarizes the overall direction of the relationship.
+    Clear labels and scale: axis titles specify the variables and that values are proportions/percentages.
+    Avoid clutter: no labels on every point (too crowded); the overall pattern is emphasized.
 
     > How did you ensure that your data visualizations are reproducible? If the tool you used to make your data visualization is not reproducible, how will this impact your data visualization? 
     
-    I used a PivotTable to compute daily totals (instead of manual calculations). Additionally, I built the chart directly from the PivotTable (PivotChart), so it updates automatically if the data changes. I Kept the steps explicit (import → pivot → chart), so someone else can repeat them with the same file.
+    I used a chart built directly from the data table (not copied values).And I used consistent steps: same columns, same chart type, same trendline setting. Finally, I saved the workbook as .xlsx so formulas/chart settings are preserved.
     If I had made the chart by manually editing values (non-reproducible workflow), it would be harder to: verify the calculations, update the chart when new data is added,and ensure consistent results across versions.
     
     > How did you ensure that your data visualization is accessible?  
     My visulization can be opened in multiple browses. In addition, I asked a few friends to read it, and received al positive feedback. Moreover, I used. the following ways to increase the accessiblity of my visualization:
-    Used plain, descriptive text in the title and axis labels.
-    Chose a single line (no reliance on color to distinguish categories).
-    Ensured the chart is legible by using clear date formatting and a readable chart size.
+    Used descriptive title and axis titles so the chart can be understood without extra explanation.
+    Used high-contrast markers and readable font size.
     
     > Who are the individuals and communities who might be impacted by your visualization?  
-    Daily riders who experience delays and plan commutes around reliability.Communities along the LRT corridor affected by service disruptions and longer travel times.
-    Transit staff and leadership, since the visualization can influence decisions about staffing, maintenance, or service adjustments.
+    Students and families (because interpretations can influence priorities and supports).
+    Educators and administrators (as comparisons may affect planning and evaluation).
+    Communities served by boards with different resource contexts (visuals can shape narratives, so context matters).
 
     > How did you choose which features of your chosen dataset to include or exclude from your visualization? 
-    I included Date and Min Delay because they directly support a daily time-trend view of delay magnitude.
-    I excluded fields like Station, Time, Code, or Vehicle because they add detail that is useful for diagnosing causes, but they are not necessary for answering the “when are delays worse?” question in a single trend line.
+    I included Grade 6 EQAO Reading Results (early literacy indicator) and 4-year Graduation Rate (later outcome indicator).
+    I excluded other outcomes like OSSLT, credits, 5-year grad to keep the plot focused on one clear relationship Board characteristics (region/type) since the goal here is the overall association, not subgroup comparison.
 
     > What ‘underwater labour’ contributed to your final data visualization product?
-    Parsing Date into a real date type and ensuring Min Delay is numeric.
-    Deciding how to treat zero delays and missing values consistently.
-    Choosing aggregation rules (sum of delay minutes; daily totals; Top 10 filter).
-    Checking for oddities (e.g., long station names, inconsistent spacing).
+    Checking the two columns are numeric and consistently scaled (percent vs proportion).
+    Handling missing values (removing rows where either value is blank).
+    Deciding on the comparison level (board-level association, not student-level causation).
+    Formatting choices (axis labels, trendline, readable layout).
 
 - This assignment is intentionally open-ended - you are free to create static or dynamic data visualizations, maps, or whatever form of data visualization you think best communicates your information to your audience of choice! 
 - Total word count should not exceed **(as a maximum) 1000 words** 
